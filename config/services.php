@@ -35,6 +35,10 @@ return [
         ],
     ],
 
+    // Bird.com Platform API (bk_* Bearer keys). Regional hosts only:
+    // https://eu1.platform.bird.com or https://us1.platform.bird.com
+    // Do not use api.bird.com (Engagement) or rest.messagebird.com (legacy).
+    // Docs: https://bird.com/docs/api/regions
     'bird' => [
         'api_key' => env('BIRD_API_KEY'),
         'base_url' => env('BIRD_BASE_URL', 'https://eu1.platform.bird.com'),
