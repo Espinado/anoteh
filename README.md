@@ -82,7 +82,9 @@ Each recipient must have a valid E.164 phone (`+371...`) in profile for SMS and
 WhatsApp. Enable Latvia under **Bird → SMS → Destinations** before sending SMS
 there.
 
-Example Bird configuration:
+Example Bird configuration (Platform API, regional host — see
+[Bird regions](https://bird.com/docs/api/regions); not `api.bird.com` /
+`rest.messagebird.com`):
 
 ```env
 BIRD_API_KEY=bk_eu1_...
@@ -93,6 +95,9 @@ BIRD_WHATSAPP_ENABLED=true
 BIRD_WHATSAPP_TEMPLATE_SLUG=your_template_slug
 BIRD_WHATSAPP_TEMPLATE_LANGUAGE=ru
 ```
+
+Client paths: `POST /v1/sms/messages`, `POST /v1/whatsapp/messages`
+(`App\Services\BirdHttpClient`).
 
 Test delivery:
 

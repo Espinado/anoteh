@@ -9,6 +9,17 @@ use Illuminate\Support\Facades\Log;
 
 final class BirdHttpClient implements BirdClientInterface
 {
+    /**
+     * Bird.com Platform API paths (regional host from BIRD_BASE_URL).
+     *
+     * @see https://bird.com/docs/api/regions
+     * @see https://bird.com/docs/api/reference/create-sms-message
+     * @see https://bird.com/docs/api/reference/create-whatsapp-message
+     */
+    public const SMS_MESSAGES_PATH = '/v1/sms/messages';
+
+    public const WHATSAPP_MESSAGES_PATH = '/v1/whatsapp/messages';
+
     public function verifyConnection(): void
     {
         $baseUrl = rtrim((string) config('services.bird.base_url'), '/');
@@ -18,7 +29,7 @@ final class BirdHttpClient implements BirdClientInterface
             ->acceptJson()
             ->asJson()
             ->timeout(20)
-            ->post($baseUrl.'/v1/sms/messages', []);
+            ->post($baseUrl.self::SMS_MESSAGES_PATH, []);
 
         if ($response->status() === 401) {
             $response->throw();
@@ -33,7 +44,7 @@ final class BirdHttpClient implements BirdClientInterface
 
     public function sendSms(string $to, string $text): void
     {
-        $this->request('post', '/v1/sms/messages', [
+        $this->request('post', self::SMS_MESSAGES_PATH, [
             'to' => $to,
             'from' => (string) config('services.bird.sms_from'),
             'text' => $text,
@@ -49,7 +60,7 @@ final class BirdHttpClient implements BirdClientInterface
             'components' => $components === [] ? null : $components,
         ], fn (mixed $value) => $value !== null);
 
-        $this->request('post', '/v1/whatsapp/messages', [
+        $this->request('post', self::WHATSAPP_MESSAGES_PATH, [
             'to' => $to,
             'template' => $template,
         ]);
